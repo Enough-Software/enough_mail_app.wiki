@@ -11,4 +11,4 @@ Any contributions are welcome! Consider adding a translation, provide bug report
 When you contribute code, you need to sign the Contributor's License Agreement.
 
 ## Extending Maily
-You can extend Maily with simple JSON configuration files. This is described in detail on the [extensions documentation](extensions.md).
+You can extend Maily with simple JSON configuration files. This is described in detail on the [extensions documentation](Extensions).
