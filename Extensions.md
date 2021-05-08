@@ -12,10 +12,10 @@ In the development settings of Maily you can also load an extension manually fro
 ## Configuration Options
 For now, you can specify the following extensions:
 1. Forgot password link: Allows customers to access your password retrieval website.
-<img alt="Forgot password link" src="extensionForgotPasswordLink.png" height="120px" />
+<img alt="Forgot password link" src="extensionForgotPasswordLink.png" height="240px" onclick="window.open('extensionForgotPasswordLink.png');" />
 
 2. Account side menu: You can integrate any number of menu entries that are located in the 'cheeseburger' side menu when the user has selected an account that is associated with your service/company. Each entry must contain a label and an URL-action. An entry may contain an icon. You can open URLs in-app or in the external browser. In this example the `Enough Software Support` section is defined in the extension:
-<img alt="side menu" src="extensionAccountSideMenu.png" height="120px" />
+<img alt="side menu" src="extensionAccountSideMenu.png" height="240px" onclick="window.open('extensionAccountSideMenu.png');"/>
 
 
 ## Configuration Format
