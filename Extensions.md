@@ -1,0 +1,60 @@
+# Extensions
+With extensions you can extend Maily with just a simple configuration file.
+
+## Loading Extensions
+Maily discovers extensions automatically when you add a new account. For each account there can be several extensions.
+
+For a given email address, extensions are searched at:
+1. The email domain. For `someone@enough.de` the extension is loaded from `https://enough.de/.maily.json`, for example.
+2. The mail service domain, if this is different. When your incoming mail server is for example `imap.domain.com`, then the extension data is loaded from `https://domain.com/.maily.json`.
+
+In the development settings of Maily you can also load an extension manually from any URL.
+
+## Configuration Options
+For now, you can specify the following extensions:
+1. Forgot password link: Allows customers to access your password retrieval website.
+2. Account side menu: You can integrate any number of menu entries that are located in the 'cheeseburger' side menu when the user has selected an account that is associated with your service/company. Each entry must contain a label and an URL-action. An entry may contain an icon. You can open URLs in-app or in the external browser.
+
+## Configuration Format
+The extension configuration is provided in a JSON file called `.maily.json`.
+
+The configuration must contain a numeric `version` element with the value `1`.
+
+The configuration may contain a `forgotPassword` action description.
+
+The configuration may contain a `accountSideMenu` element with an array of action descriptions.
+
+### Action Description
+An action description must contain an `action` and `label` element. It may contain an `icon` element.
+* The `action` describes the target like `inapp:` or `external:` followed by the URL, e.g. `"action": "inapp:https://mydomain.com"`.
+The URL may contain parameters in curly braces. Currently the following parameters are supported:
+  * `{user.email}` the email address
+  * `{language}` the code of the user's language, e.g. `en` for English or `de` for German.
+* The `label` element contains an object that contains texts for each supported languages, e.g. `"label": { "en": "Hello world", "de": "Hallo Welt" }`
+When the user is using a language that is not defined, then the English label will be used.
+* The optional `icon` element just contains an URL of a the associated image resource, e.g. `"icon": "https://mydomain.com/assets/myaction.png"`
+
+
+## Example Configuration
+The following shows an example configuration with a `forgotPassword` option and with a single account side menu entry.
+```json
+{
+ "version": 1,
+ "accountSideMenu": [
+   {
+     "action": "inapp:https://enough.de",
+     "label": {
+       "en": "Enough Software Support"
+     },
+     "icon": "https://enough.de/maily/assets/support.png"
+   }
+ ],
+ "forgotPassword": {
+   "action": "external:https://enough.de/maily/forgot/?email={user.email}&lang={language}",
+   "label": {
+     "en": "Forgot password?",
+     "de": "Passwort vergessen?"
+    }
+ }
+}
+```
