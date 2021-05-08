@@ -1,4 +1,3 @@
-# Extensions
 With extensions you can extend Maily with just a simple configuration file.
 
 ## Loading Extensions
@@ -34,6 +33,17 @@ The URL may contain parameters in curly braces. Currently the following paramete
 When the user is using a language that is not defined, then the English label will be used.
 * The optional `icon` element just contains an URL of a the associated image resource, e.g. `"icon": "https://mydomain.com/assets/myaction.png"`
 
+## Testing Extensions and Trouble Shooting
+To test an extension configuration, create a JSON file called `.maily.json` and put on a publicly accessible web server.
+
+In Maily go to `Settings` -> `Development Settings` and select "Load extension manually". Enter the URL for file, `https://` and `/.maily.json` will be added automatically to the entered URL if needed.
+
+When the loading succeeds, Maily will show you details about the detected extension data, otherwise you will see an error message.
+
+When the loading fails or not all extensions show up as expected, please check for the following potential problems:
+* Is the URL correct?
+* Is your JSON correctly formatted? Hint: check for illegal commas at the end of each object/list.
+* Check the naming of your attributes.
 
 ## Example Configuration
 The following shows an example configuration with a `forgotPassword` option and with a single account side menu entry.
