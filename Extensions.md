@@ -15,7 +15,9 @@ For now, you can specify the following extensions:
 
 [<img alt="Forgot password link" src="extensionForgotPasswordLink.png" height="300px"/>](extensionForgotPasswordLink.png)
 
-2. Account side menu: You can integrate any number of menu entries that are located in the 'cheeseburger' side menu when the user has selected an account that is associated with your service/company. Each entry must contain a label and an URL-action. An entry may contain an icon. You can open URLs in-app or in the external browser. In this example the `Enough Software Support` section is defined in the extension:
+2. Signature: Specify a default signature that is used when users do not define their own signature. You can define different signature texts depending on the used language.
+
+3. Account side menu: You can integrate any number of menu entries that are located in the 'cheeseburger' side menu when the user has selected an account that is associated with your service/company. Each entry must contain a label and an URL-action. An entry may contain an icon. You can open URLs in-app or in the external browser. In this example the `Enough Software Support` section is defined in the extension:
 
 [<img alt="side menu" src="extensionAccountSideMenu.png" height="300px"/>](extensionAccountSideMenu.png)
 
@@ -27,6 +29,8 @@ The configuration must contain a numeric `version` element with the value `1`.
 The configuration may contain a `forgotPassword` action description.
 
 The configuration may contain a `accountSideMenu` element with an array of action descriptions.
+
+The configuration may contain a `signatureHtml` object with language-specific entries of HTML code, e.g. `"signatureHtml": { "en": "--<br/>Sent from the best provider in the world!" }`  
 
 ### Action Description
 An action description must contain an `action` and `label` element. It may contain an `icon` element.
@@ -70,6 +74,9 @@ The following shows an example configuration with a `forgotPassword` option and 
      "en": "Forgot password?",
      "de": "Passwort vergessen?"
     }
+ },
+ "signatureHtml": {
+   "en": "<br/>--<br/>Enough Software<br/><br/><a href=\"https://enough.de\">www.enough.de</a>"
  }
 }
 ```
